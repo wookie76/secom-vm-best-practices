@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secom-vm"
+version = "0.1.0"
+description = "Leakage-safe, time-aware SECOM virtual-metrology workflow"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Bryce Chambers" }]
+dependencies = [
+    "loguru>=0.7",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pydantic>=2.0",
+    "rich>=13.0",
+    "scikit-learn>=1.3",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+model = [
+    "xgboost>=2.0",
+    "optbinning>=0.19",
+    "joblib>=1.3",
+    "tqdm>=4.66",
+]
+
+[project.scripts]
+secom-vm = "secom_vm.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "ARG"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_ignores = true
+warn_return_any = true
+plugins = []
+
+[[tool.mypy.overrides]]
+module = ["pandas.*", "sklearn.*", "loguru.*", "typer.*", "rich.*"]
+ignore_missing_imports = true
